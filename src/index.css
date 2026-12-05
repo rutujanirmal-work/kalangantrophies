@@ -1,0 +1,299 @@
+/* Fonts are self-hosted (no Google Fonts request). Each @font-face has a
+   unicode-range, so a font file only downloads when its characters are used. */
+@import '@fontsource-variable/fraunces';
+@import '@fontsource-variable/manrope';
+@import '@fontsource/tiro-devanagari-marathi/400.css';
+/* Version 2 fonts */
+@import '@fontsource-variable/bricolage-grotesque';
+@import '@fontsource-variable/inter';
+@import '@fontsource/mukta/400.css';
+@import '@fontsource/mukta/600.css';
+/* Version 3 fonts */
+@import '@fontsource/instrument-serif/400.css';
+@import '@fontsource/instrument-serif/400-italic.css';
+@import '@fontsource-variable/plus-jakarta-sans';
+
+@import 'tailwindcss';
+
+/* ==========================================================================
+   THEME — "Noir & Gold"
+   Every token here becomes a Tailwind class automatically, e.g.
+   --color-gold-500  →  bg-gold-500 / text-gold-500 / border-gold-500
+   --font-display    →  font-display
+   ========================================================================== */
+@theme {
+  /* --- Noir: dark stage backgrounds --- */
+  --color-noir-950: #0b0b0d; /* main dark background */
+  --color-noir-900: #16161a; /* cards on dark sections */
+  --color-noir-800: #1f1f24;
+  --color-noir-700: #2a2a30; /* borders, dividers on dark */
+  --color-noir-500: #6b6b74;
+  --color-noir-300: #a1a1aa; /* muted text on dark */
+
+  /* --- Gold: primary --- */
+  --color-gold-100: #f6ecd2;
+  --color-gold-300: #e6c77a; /* hover, light end of gradient */
+  --color-gold-500: #c9a44c; /* PRIMARY: buttons, highlights, icons */
+  --color-gold-700: #9a7a2e; /* gold text on light backgrounds */
+  --color-gold-900: #5e4a1a;
+
+  /* --- Ivory: secondary light sections --- */
+  --color-ivory-50: #f7f2e8; /* SECONDARY: light section background */
+  --color-ivory-100: #f2eadb;
+  --color-ivory-200: #ede4d3; /* cards and borders on light */
+  --color-ivory-400: #d6c9b0;
+
+  /* --- Crimson: accent, use sparingly (badges, "New") --- */
+  --color-crimson-600: #8e1b2c;
+  --color-crimson-400: #b8394c;
+
+  /* --- Text on light sections --- */
+  --color-ink-900: #1c1917; /* body text on ivory */
+  --color-ink-600: #57534e; /* muted text on ivory */
+
+  /* --- Fonts --- */
+  --font-display: 'Fraunces Variable', 'Georgia', serif; /* headings */
+  --font-sans: 'Manrope Variable', 'Segoe UI', system-ui, sans-serif; /* body, buttons */
+  --font-marathi: 'Tiro Devanagari Marathi', 'Noto Serif Devanagari', serif;
+
+  /* --- Shadows --- */
+  --shadow-glow: 0 0 0 1px rgb(201 164 76 / 0.25), 0 18px 50px -12px rgb(201 164 76 / 0.35);
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.06), 0 12px 32px -12px rgb(0 0 0 / 0.25);
+
+  /* --- Motion: one easing curve for every animation --- */
+  --ease-luxe: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* --- Wide letter spacing for uppercase labels --- */
+  --tracking-label: 0.28em;
+
+  /* ======================================================================
+     VERSION 2 — "White & Gold Daylight" (landing page at /v2)
+     Prefixed v2-* so they never clash with Version 1 tokens.
+     e.g. bg-v2-gold, text-v2-ink, font-v2-display
+     ====================================================================== */
+  --color-v2-white: #ffffff; /* main background */
+  --color-v2-mist: #f6f5f2; /* alternate light sections */
+  --color-v2-stage: #efe4d6; /* warm stage behind product photos */
+  --color-v2-line: #e7e3da; /* borders, dividers */
+  --color-v2-ink: #121212; /* headings, body text */
+  --color-v2-muted: #6b675f; /* secondary text */
+  --color-v2-gold: #b8862b; /* PRIMARY: buttons, highlights */
+  --color-v2-gold-dark: #946a1c; /* hover */
+  --color-v2-champagne: #f5eedc; /* SECONDARY: tags, soft cards */
+  --color-v2-red: #d6453d; /* tiny accents only (badges) */
+
+  --font-v2-display: 'Bricolage Grotesque Variable', 'Segoe UI', sans-serif;
+  --font-v2-sans: 'Inter Variable', 'Segoe UI', system-ui, sans-serif;
+  --font-v2-marathi: 'Mukta', 'Noto Sans Devanagari', sans-serif;
+
+  --shadow-v2-float: 0 30px 60px -25px rgb(70 50 20 / 0.35);
+  --shadow-v2-card: 0 1px 2px rgb(0 0 0 / 0.04), 0 8px 24px -12px rgb(0 0 0 / 0.12);
+
+  /* ======================================================================
+     VERSION 3 — "Porcelain & Brass" (landing page at /v3)
+     Light, editorial: warm porcelain paper, ink text, brushed-brass accents.
+     Prefixed v3-*, e.g. bg-v3-paper, text-v3-brass, font-v3-display
+     ====================================================================== */
+  --color-v3-paper: #f6f3ec; /* main background */
+  --color-v3-porcelain: #fcfbf8; /* cards, raised surfaces */
+  --color-v3-stone: #e7e1d5; /* borders, soft panels */
+  --color-v3-ink: #1b1a17; /* headings, body text */
+  --color-v3-muted: #716a5d; /* secondary text */
+  --color-v3-brass: #a8792c; /* PRIMARY accent */
+  --color-v3-brass-light: #d8b46a;
+  --color-v3-sage: #7d8a72; /* tiny accents (status dots, tags) */
+
+  --font-v3-display: 'Instrument Serif', 'Georgia', serif;
+  --font-v3-sans: 'Plus Jakarta Sans Variable', 'Segoe UI', system-ui, sans-serif;
+  --font-v3-marathi: 'Mukta', 'Noto Sans Devanagari', sans-serif;
+
+  --shadow-v3-soft: 0 1px 2px rgb(40 30 10 / 0.05), 0 18px 40px -20px rgb(40 30 10 / 0.25);
+}
+
+/* ==========================================================================
+   BASE
+   ========================================================================== */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-ivory-50 font-sans text-ink-900;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display tracking-tight text-balance;
+  }
+
+  /* Marathi text: mark it with lang="mr". Devanagari letters join together,
+     so letter-spacing (e.g. from .label) must never be applied to it. */
+  [lang='mr'] {
+    font-family: var(--font-marathi);
+    letter-spacing: normal;
+  }
+
+  ::selection {
+    @apply bg-gold-500 text-noir-950;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-gold-500;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Version 2 root: put `theme-v2` on the outermost element of the /v2 page.
+   It switches the base font, colours and headings for everything inside. */
+@utility theme-v2 {
+  background-color: var(--color-v2-white);
+  color: var(--color-v2-ink);
+  font-family: var(--font-v2-sans);
+  & :is(h1, h2, h3, h4) {
+    font-family: var(--font-v2-display);
+    letter-spacing: -0.03em;
+  }
+  & [lang='mr'] {
+    font-family: var(--font-v2-marathi);
+    letter-spacing: normal;
+  }
+  & ::selection {
+    background-color: var(--color-v2-gold);
+    color: var(--color-v2-white);
+  }
+}
+
+/* Version 3 root: put `theme-v3` on the outermost element of the /v3 page. */
+@utility theme-v3 {
+  background-color: var(--color-v3-paper);
+  color: var(--color-v3-ink);
+  font-family: var(--font-v3-sans);
+  & :is(h1, h2, h3, h4) {
+    font-family: var(--font-v3-display);
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+  & [lang='mr'] {
+    font-family: var(--font-v3-marathi);
+    letter-spacing: normal;
+  }
+  & ::selection {
+    background-color: var(--color-v3-brass);
+    color: var(--color-v3-porcelain);
+  }
+}
+
+/* ==========================================================================
+   CUSTOM UTILITIES (use like normal Tailwind classes)
+   ========================================================================== */
+
+/* Metallic gold text for key words in headings: <span class="text-gold-gradient"> */
+@utility text-gold-gradient {
+  background-image: linear-gradient(
+    100deg,
+    var(--color-gold-700) 0%,
+    var(--color-gold-300) 35%,
+    var(--color-gold-100) 50%,
+    var(--color-gold-300) 65%,
+    var(--color-gold-500) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Running light that sweeps across text, then pauses. Layer it on top of the
+   same text (absolute, aria-hidden) so the base text stays visible underneath. */
+@keyframes shine-sweep {
+  0% {
+    background-position: 130% 0;
+  }
+  65%,
+  100% {
+    background-position: -30% 0;
+  }
+}
+
+@utility text-shine {
+  background-image: linear-gradient(
+    105deg,
+    transparent 38%,
+    rgb(230 199 122 / 0.55) 45%,
+    rgb(255 248 228 / 0.95) 50%,
+    rgb(230 199 122 / 0.55) 55%,
+    transparent 62%
+  );
+  background-size: 250% 100%;
+  background-repeat: no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shine-sweep 6s cubic-bezier(0.45, 0, 0.25, 1) infinite;
+}
+
+/* Solid gold metallic surface (buttons, badges) */
+@utility bg-gold-metal {
+  background-image: linear-gradient(
+    135deg,
+    var(--color-gold-300) 0%,
+    var(--color-gold-500) 45%,
+    var(--color-gold-700) 100%
+  );
+}
+
+/* Soft gold stage light behind products */
+@utility bg-spotlight {
+  background-image: radial-gradient(
+    ellipse 60% 55% at 50% 40%,
+    rgb(201 164 76 / 0.22) 0%,
+    rgb(201 164 76 / 0.06) 45%,
+    transparent 75%
+  );
+}
+
+/* Gold hairline border */
+@utility border-hairline {
+  border: 1px solid rgb(201 164 76 / 0.3);
+}
+
+/* Fine film grain on dark sections so they don't look flat */
+@utility grain {
+  position: relative;
+  isolation: isolate;
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.07;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
+
+/* Uppercase label: <p class="label">Since 20XX</p> */
+@utility label {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+}
+
