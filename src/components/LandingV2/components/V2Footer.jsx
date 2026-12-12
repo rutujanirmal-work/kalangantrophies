@@ -2,6 +2,7 @@ import { motion } from 'motion/react'
 import { FaArrowUp, FaStar } from 'react-icons/fa6'
 import { SITE_INFO } from '../../common/constants/siteInfo'
 import { SOCIAL_LINKS } from '../../common/constants/socialLinks'
+import { DEMO_CREDIT } from '../../common/constants/footer'
 import { FOOTER_LINKS, V2_FOOTER } from '../constants/ctaFooterContent'
 
 const WORD = 'Kalangan'
@@ -127,6 +128,12 @@ function V2Footer() {
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-6 py-5 text-sm text-v2-muted lg:px-10">
           <p>
             © {YEAR} {V2_FOOTER.rights}
+          </p>
+          <p>
+            {DEMO_CREDIT.text}{' '}
+            <a href={DEMO_CREDIT.href} target="_blank" rel="noopener noreferrer" className="font-semibold text-v2-ink underline-offset-4 hover:text-v2-gold-dark hover:underline">
+              {DEMO_CREDIT.name}
+            </a>
           </p>
           <button
             type="button"

@@ -17,3 +17,10 @@ export const COMPANY_LINKS = [
   { label: 'Contact', to: '/contact' },
   { label: 'Get a Quote', to: '/get-a-quote' },
 ]
+
+// Credit line at the bottom of every version's footer
+export const DEMO_CREDIT = {
+  text: 'Demo website. Website by',
+  name: 'Auto Appy',
+  href: 'https://autoappy.com/',
+}

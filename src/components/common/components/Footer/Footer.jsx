@@ -2,7 +2,7 @@ import { motion } from 'motion/react'
 import { FaArrowUp, FaGoogle, FaStar } from 'react-icons/fa6'
 import { SITE_INFO } from '../../constants/siteInfo'
 import { ALL_CATEGORIES } from '../../constants/productCategories'
-import { COMPANY_LINKS, FOOTER_ABOUT } from '../../constants/footer'
+import { COMPANY_LINKS, DEMO_CREDIT, FOOTER_ABOUT } from '../../constants/footer'
 import { EASE_LUXE } from '../../animations/variants'
 import Logo from '../Logo'
 import SocialLinks from '../SocialLinks'
@@ -84,6 +84,12 @@ function Footer() {
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-6 py-6 text-xs text-noir-300 sm:flex-row lg:px-10">
           <p>
             © {CURRENT_YEAR} {SITE_INFO.name}. All rights reserved.
+          </p>
+          <p>
+            {DEMO_CREDIT.text}{' '}
+            <a href={DEMO_CREDIT.href} target="_blank" rel="noopener noreferrer" className="font-semibold text-gold-300 underline-offset-4 hover:text-gold-500 hover:underline">
+              {DEMO_CREDIT.name}
+            </a>
           </p>
           <p>
             Crafted with pride in Nigdi, Pune ·{' '}
