@@ -4,8 +4,7 @@ import { FaArrowRight, FaStar } from 'react-icons/fa6'
 import { EASE_LUXE } from '../../common/animations/variants'
 import { SITE_INFO } from '../../common/constants/siteInfo'
 import { getOpenStatus } from '../../common/utils/businessHours'
-import { WHY_POINTS } from '../constants/whyContent'
-import LensStage from './LensStage'
+import { WHY_EXPLORE, WHY_POINTS } from '../constants/whyContent'
 
 const AUTOPLAY = 4 // seconds per point; the tour keeps going even after a click
 const { lat, lng } = SITE_INFO.geo
@@ -110,9 +109,8 @@ function PointExtra({ point }) {
   )
 }
 
-// "Look closer": the trophy on the left, heading and the list of reasons on the right.
-// Picking a reason (or a point on the trophy) moves a magnifying glass to that part
-// and opens the reason. It tours the points by itself every 4 seconds (progress line), also after a click.
+// The trophy photo on the left, heading and the list of reasons on the right.
+// Picking a reason opens it. It tours the reasons by itself every 4 seconds (progress line), also after a click.
 function WhyExplorer({ intro }) {
   const ref = useRef(null)
   const inView = useInView(ref, { amount: 0.4 })
@@ -145,9 +143,11 @@ function WhyExplorer({ intro }) {
       {/* Heading */}
       <div className="lg:col-start-2 lg:row-start-1">{intro}</div>
 
-      {/* The trophy and its magnifying glass */}
-      <div className="pb-8 lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:pb-10">
-        <LensStage active={active} onPick={pick} />
+      {/* The trophy */}
+      <div className="lg:col-start-1 lg:row-span-2 lg:row-start-1">
+        <div className="relative mx-auto aspect-square w-full max-w-[22rem] overflow-hidden rounded-[2.5rem] bg-v2-stage shadow-v2-card sm:max-w-[26rem] lg:mr-0 lg:max-w-[min(100%,30rem,64svh)]">
+          <img src={WHY_EXPLORE.image} alt={WHY_EXPLORE.alt} loading="lazy" className="size-full object-cover" />
+        </div>
       </div>
 
       {/* The reasons */}
